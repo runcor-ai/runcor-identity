@@ -1,50 +1,49 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+==================
+Version change: 0.0.0 → 1.0.0 (initial ratification)
+-->
+
+# runcor-identity Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Standalone Sibling First (NON-NEGOTIABLE)
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+`runcor-identity` MUST be a standalone Node.js package. No modifications to other runcor siblings.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. First-Person, Always-On (NON-NEGOTIABLE)
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+The self-theory MUST be:
+- **First-person**: claims are written and stored as the agent's own statements ("I value X", "I have committed to Y")
+- **Always-on**: the consumer reads the current self-theory unconditionally each cycle (parallel to Plan + Laws); it is NOT retrieved by relevance score
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+The library MUST expose `current()` returning the latest self-theory snapshot in O(1) (read from cache or fast SQLite query). It MUST NOT compete with world-facts in any retrieval ranking.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Rationale: From the AGI-harness analysis — "memory of facts about yourself ≠ understanding yourself." Identity is the named, structured self-artifact that distinguishes "to whom did this happen, by whom, with what intent" from raw event memory. Always-on injection is what prevents identity from being silently dropped when world-facts win the relevance score.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Reflective Updates via Dialectic
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+The self-theory updates ONLY through `reflect()`, which invokes `runcor-dialectic` to produce an updated theory from {current self-theory, recent action history, optional pressure inputs}. Direct writes are not exposed in the public API.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Rationale: Self-theory updates that bypass deliberation are identity drift, not learning. Forcing all updates through the dialectic ensures Player drafts a new theory, Coach critiques it against evidence, Judge ratifies — same convergence-integrity guarantee as everywhere else in the family.
+
+### IV. Persistent Across Restarts
+
+Local SQLite. Survives process restarts, model swaps, prompt edits. Snapshot history is preserved (not just the latest theory) for audit and rollback.
+
+### V. Distinct from World Facts
+
+The self-theory store is SEPARATE from `runcor-memory`'s long-chain memory. Self-facts have different lifecycle (no decay, no promotion threshold) and different access semantics (always-on vs relevance-retrieved). Co-locating them in one decay-aware store would distort the data.
+
+## Quality Gates
+
+- Vitest, ≥80% coverage on `src/`, 100% on `src/store.ts`
+- TypeScript strict mode
+- Self-theory MUST round-trip cleanly through SQLite
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Standard semver amendments via `specs/NNN-amendment-...`.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-05-04
