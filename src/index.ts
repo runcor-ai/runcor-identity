@@ -10,4 +10,6 @@ export type {
   DialecticLike,
   IdentityOptions,
   ReflectInput,
+  // V2-002 memory injection (T034):
+  MemoryRecorder,
 } from './types.js';
