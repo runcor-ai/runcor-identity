@@ -33,6 +33,28 @@ export interface IdentityOptions {
   dbPath?: string;
   /** Initial seed claims if no snapshots exist. */
   seedClaims?: string[];
+  /**
+   * Optional MemoryRecorder injection (V2-002 FR-016). When provided, every snapshot
+   * (initial seed, reflect(), setTrait(), rollbackTo()) is ALSO written to the recorder
+   * tagged `['identity_snapshot', 'version:<N>']` so V2's MemoryRecall layer can surface
+   * the latest self-theory via `memory.getAll().filter(n => n.tags?.includes('identity_snapshot'))`.
+   *
+   * The local SQLite store remains the authoritative source for the sibling's own queries
+   * (`current`, `history`, `byVersion`) — this is dual-write, not a replacement.
+   * When memory is absent, behavior is unchanged from v0.1.x.
+   */
+  memory?: MemoryRecorder;
+}
+
+/**
+ * Minimal interface for writing identity snapshots into a memory store. Compatible with
+ * `runcor-memory.MemorySystem.record(...)` without requiring an import on runcor-memory.
+ */
+export interface MemoryRecorder {
+  record(
+    content: string,
+    options?: { tags?: string[]; R?: number; source?: string },
+  ): Promise<unknown>;
 }
 
 export interface ReflectInput {

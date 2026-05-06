@@ -1,7 +1,7 @@
 {
   "name": "runcor-identity",
-  "version": "0.1.0",
-  "description": "Self-theory artifact for AI agents — first-person, always-on read, dialectic-driven reflective updates. Distinct from world-fact memory. Standalone sibling in the runcor family.",
+  "version": "0.2.0",
+  "description": "Self-theory artifact for AI agents — first-person, always-on read, dialectic-driven reflective updates. v0.2.0 adds optional MemoryRecorder injection (V2-002 FR-016) for dual-write to runcor-memory. Standalone sibling in the runcor family.",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
